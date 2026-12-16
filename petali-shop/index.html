@@ -183,6 +183,27 @@ nav a{font-weight:500}nav a.on{background:var(--pe)}
 .rvp{position:relative;display:inline-block;margin:6px 6px 0 0}.rvp img{width:64px;height:64px;object-fit:cover;border-radius:10px}.rvp button{position:absolute;top:-6px;inset-inline-end:-6px;width:20px;height:20px;border-radius:99px;border:0;background:#7a3b2e;color:#fff;cursor:pointer}.terms{display:flex;gap:8px;align-items:flex-start;margin:12px 0;font-size:.9rem}.terms input{margin-top:4px;width:auto}
 img{max-width:100%}body{overflow-x:hidden}
 .swb.soldv{opacity:.4;position:relative}.swb.soldv:after{content:"";position:absolute;inset:50% -2px auto -2px;height:2px;background:#5a4a42;transform:rotate(-45deg)}.chb.soldv{opacity:.55;text-decoration:line-through}
+/* ===== v4: ترتيب الموقع وقسم المنتجات ===== */
+main{padding:20px 16px 96px}
+h1{font-size:1.7rem;margin:4px 0}
+h2{font-size:1.25rem;margin:34px 0 14px}
+.phead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ptools{background:var(--card);border:1px solid var(--mvl);border-radius:var(--r,22px);padding:12px;margin-bottom:20px}
+.ptools .srch2{margin:0 0 10px}
+.ptools .chipsrow{padding:0;margin:0;flex-wrap:wrap;overflow:visible}
+.chip{padding:7px 16px;font-size:.92rem;font-weight:500}
+.chipsrow{gap:8px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;align-items:stretch}
+.pc{display:flex;flex-direction:column;height:100%;border:1px solid var(--mvl);border-radius:var(--r,22px);background:var(--card);overflow:hidden}
+.pc .pimg{width:100%;aspect-ratio:1/1;margin:0;border-radius:0}
+.pb{display:flex;flex-direction:column;gap:3px;padding:12px 14px 14px;flex:1}
+.pcat{font-size:.78rem;color:var(--tx2)}
+.pn{font-weight:700;font-size:.98rem;line-height:1.45;min-height:2.9em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pb .prow{margin-top:auto;padding-top:8px}
+.pw{font-size:.78rem;color:var(--tx2)}
+.trust{margin:22px 0 6px}
+.steps .card{margin:0}
+@media(max-width:560px){main{padding:14px 12px 96px}.pgrid{grid-template-columns:1fr 1fr;gap:10px}.pb{padding:10px}.pn{font-size:.9rem}.ptools{padding:10px}.ptools .chipsrow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}h2{margin:26px 0 12px}}
 </style>
 </head>
 <body>
@@ -261,7 +282,7 @@ function card(p) {
   const cn = (C.find(c => c.id === p.category_id) || {}).name;
   const g0 = (p.options || []).find(g => g.type === 'color' || g.values.some(v => v.hex)), dots = g0 ? g0.values.filter(v => v.available !== false && v.hex).slice(0, 6).map(v => `<i class="dot" style="background:${v.hex}" title="${esc(v.label)}"></i>`).join('') : '';
   return `<a class="pc ${soldOut(p) ? 'soldout' : ''}" href="#p-${p.id}"><div class="pimg" ${p.image_path ? `data-bg="${imgUrl(thumbOf(p.image_path))}" data-bg2="${imgUrl(p.image_path)}"` : ''}>${p.image_path ? '' : ic('image')}${stockBdg(p)}</div>
-  <div class="pb"><div class="pn">${esc(p.name)}</div>${rateTag(p)}${cn ? `<div class="sub">${esc(cn)}</div>` : ''}<div class="prow"><b class="price">${money(p.price)}</b><span class="dots">${dots}</span></div>${p.wholesale_price != null ? `<div class="sub">جملة من ${p.wholesale_min_qty || S.wholesale_min_qty} قطع: ${money(p.wholesale_price)}</div>` : ''}</div></a>`;
+  <div class="pb">${cn ? `<div class="pcat">${esc(cn)}</div>` : ''}<div class="pn">${esc(p.name)}</div>${rateTag(p)}<div class="prow"><b class="price">${money(p.price)}</b><span class="dots">${dots}</span></div>${p.wholesale_price != null ? `<div class="pw">جملة من ${p.wholesale_min_qty || S.wholesale_min_qty} قطع: ${money(p.wholesale_price)}</div>` : ''}</div></a>`;
 }
 function lv(id) {
   const p = P.find(x => x.id === id), el = $('#lv_' + id), qi = $('#q_' + id); if (!p || !el || !qi) return; const q = Math.max(1, parseInt(qi.value) || 1), u = unitOf(p, q), tot = u * q; pq = q;
@@ -365,9 +386,9 @@ const R = {
   },
   products() {
     const f = P.filter(p => (pc === 'all' || p.category_id === pc) && (!ps || (p.name + ' ' + (p.description || '')).includes(ps)));
-    return `<h1>المتجر</h1>
-    <div class="srch2">${ic('search')}<input id="ps" placeholder="ابحث عن منتج" value="${esc(ps)}" oninput="ps=this.value;clearTimeout(tm);tm=setTimeout(()=>{route(true);const i=$('#ps');i.focus();i.setSelectionRange(99,99)},250)"></div>
-    ${C.length ? `<div class="chipsrow"><button class="chip ${pc === 'all' ? 'on' : ''}" onclick="pc='all';route(true)">الكل</button>${C.map(c => `<button class="chip ${pc === c.id ? 'on' : ''}" onclick="pc='${c.id}';route(true)">${esc(c.name)}</button>`).join('')}</div>` : ''}
+    return `<div class="phead"><h1>المتجر</h1><span class="sub">${f.length} منتج</span></div>
+    <div class="ptools"><div class="srch2">${ic('search')}<input id="ps" placeholder="ابحث عن منتج" value="${esc(ps)}" oninput="ps=this.value;clearTimeout(tm);tm=setTimeout(()=>{route(true);const i=$('#ps');i.focus();i.setSelectionRange(99,99)},250)"></div>
+    ${C.length ? `<div class="chipsrow"><button class="chip ${pc === 'all' ? 'on' : ''}" onclick="pc='all';route(true)">الكل</button>${C.map(c => `<button class="chip ${pc === c.id ? 'on' : ''}" onclick="pc='${c.id}';route(true)">${esc(c.name)}</button>`).join('')}</div>` : ''}</div>
     ${f.length ? `<div class="pgrid">${f.map(card).join('')}</div>` : '<div class="card center sub">لا توجد منتجات مطابقة.</div>'}`;
   },
   product(id) {
@@ -405,11 +426,11 @@ const R = {
     <div class="card scal"><label>الاسم <b class="rq">*</b></label><input id="f_n" maxlength="80" autocomplete="name" onblur="fv('n')"><div class="fe" id="e_n"></div>
     <label>رقم الجوال (واتساب) <b class="rq">*</b></label><input id="f_p" type="tel" inputmode="tel" dir="ltr" style="text-align:right" autocomplete="tel" onblur="fv('p')"><div class="hint">نحتاج رقمك لتأكيد الطلب عبر واتساب ولتتبع طلبك.</div><div class="fe" id="e_p"></div>
     <label>مكان الاستلام <b class="rq">*</b></label>${L.some(l => l.lat != null && l.lng != null) ? `<button type="button" class="btn soft near" onclick="findNear()">${ic('navigation')} حدّد الموقع الأقرب لي</button>` : ''}<div id="locs">${locCards()}</div>
-    <div class="dis" style="margin-top:12px">${ic('wallet')} الدفع نقدًا عند الاستلام فقط · الاستلام من أحد موقعينا في مكة المكرمة</div>
+    <div class="dis" style="margin-top:12px">${ic('wallet')} ${T('pay_note')}</div>
     <label>ملاحظات (اختياري)</label><textarea id="f_t" rows="2" maxlength="500"></textarea>
     ${polBox()}</div>
     <details class="card sum"><summary><span>ملخص الطلب (${c.lines.length} أصناف)</span><b>${money(c.total)}</b></summary>${c.lines.map(l => `<div class="tot"><span>${esc(l.p.name)} × ${l.q}<div class="sub">${optText(l.opts)}</div></span><span>${money(l.t)}</span></div>`).join('')}${c.fx ? `<div class="tot"><span>خصم الكود${CODE ? ' (' + esc(CODE.code) + ')' : ''}</span><span>− ${money(c.fx)}</span></div>` : ''}</details>
-    <div class="soft-note">بعد إرسال الطلب يتواصل معك حساب بيتالي عبر واتساب لتأكيد طلبك، ثم نتفق معك على الوقت وتفاصيل الاستلام. احتفظ بالفاتورة من فضلك.</div>
+    <div class="soft-note">${T('checkout_note')}</div>
     <button class="btn" style="width:100%" id="sendbtn" ${shopClosed() ? 'disabled' : ''} onclick="submit()">إرسال الطلب · ${money(c.total)}</button><div class="err" id="err"></div>`;
   },
   invoice() { if (!last) { location.hash = '#track'; return ''; }
@@ -523,7 +544,7 @@ async function track() {
 }
 
 /* ---------- حالة المتجر / الصور / المعرض ---------- */
-const TXD = {"home_kicker": "صُنع يدويًا بحب", "home_title": "ربطات شعر كروشيه *ناعمة* بلمسة يدوية", "home_text": "في بيتالي نصنع كل قطعة بالكروشيه بعناية وألوان هادئة، ونجهزها لك أو لمناسباتك وتوزيعاتك.", "home_btn1": "تسوّق الآن", "home_btn2": "تتبّع طلبي", "trust1": "صُنع يدويًا بعناية", "trust2": "استلام من مواقعنا", "trust3": "تأكيد عبر واتساب", "cats_title": "تسوّق حسب القسم", "featured_title": "اختيارات بيتالي", "steps_title": "خطوات الطلب", "step1": "اختر منتجاتك وألوانها وأضفها إلى السلة.", "step2": "أكمل بياناتك واختر مكان الاستلام، وستحصل على رقم طلب وفاتورة.", "step3": "نتواصل معك عبر واتساب لتأكيد الطلب، ثم نبلغك عند جاهزيته.", "wh_title": "كلما زادت الكمية قلّ سعر القطعة", "wh_text": "تجد أسعار الكميات الكبيرة وتوزيعات المناسبات مباشرة في صفحة كل منتج، ويُطبَّق السعر تلقائيًا عند اختيار الكمية.", "info1": "صُنع يدويًا بعناية", "info2": "الاستلام من أحد موقعين في مكة المكرمة", "info3": "الدفع نقدًا عند الاستلام", "info4": "تأكيد الطلب عبر واتساب", "cart_note": "السعر النهائي يؤكَّد عند إتمام الطلب. الدفع نقدًا عند الاستلام فقط، والاستلام من أحد موقعينا في مكة المكرمة.", "return_policy": "غير قابل للاسترجاع بعد فتح المنتج إلا في حال وجود عيب فيه.", "footer_text": "بيتالي · كروشيه بلمسة يدوية", "banner_soon": "سيتم إطلاق المتجر قريبًا ✨", "banner_launched": "تم إطلاق متجر بيتالي 🎉"};
+const TXD = {"home_kicker": "صُنع يدويًا بحب", "home_title": "ربطات شعر كروشيه *ناعمة* بلمسة يدوية", "home_text": "في بيتالي نصنع كل قطعة بالكروشيه بعناية وألوان هادئة، ونجهزها لك أو لمناسباتك وتوزيعاتك.", "home_btn1": "تسوّق الآن", "home_btn2": "تتبّع طلبي", "trust1": "صُنع يدويًا بعناية", "trust2": "استلام من مواقعنا", "trust3": "تأكيد عبر واتساب", "cats_title": "تسوّق حسب القسم", "featured_title": "اختيارات بيتالي", "steps_title": "خطوات الطلب", "step1": "اختر منتجاتك وألوانها وأضفها إلى السلة.", "step2": "أكمل بياناتك واختر مكان الاستلام، وستحصل على رقم طلب وفاتورة.", "step3": "نتواصل معك عبر واتساب لتأكيد الطلب، ثم نبلغك عند جاهزيته.", "wh_title": "كلما زادت الكمية قلّ سعر القطعة", "wh_text": "تجد أسعار الكميات الكبيرة وتوزيعات المناسبات مباشرة في صفحة كل منتج، ويُطبَّق السعر تلقائيًا عند اختيار الكمية.", "info1": "صُنع يدويًا بعناية", "info2": "الاستلام من أحد موقعين في مكة المكرمة", "info3": "الدفع نقدًا عند الاستلام", "info4": "تأكيد الطلب عبر واتساب", "cart_note": "السعر النهائي يؤكَّد عند إتمام الطلب. الدفع نقدًا عند الاستلام فقط، والاستلام من أحد موقعينا في مكة المكرمة.", "return_policy": "غير قابل للاسترجاع بعد فتح المنتج إلا في حال وجود عيب فيه.", "footer_text": "بيتالي · كروشيه بلمسة يدوية", "banner_soon": "سيتم إطلاق المتجر قريبًا ✨", "banner_launched": "تم إطلاق متجر بيتالي 🎉", "footer_sub": "قطع كروشيه مصنوعة يدويًا بعناية. الدفع عند الاستلام والاستلام من مواقعنا في مكة المكرمة.", "pay_note": "الدفع نقدًا عند الاستلام فقط · الاستلام من أحد موقعينا في مكة المكرمة", "checkout_note": "بعد إرسال الطلب يتواصل معك حساب بيتالي عبر واتساب لتأكيد طلبك، ثم نتفق معك على الوقت وتفاصيل الاستلام. احتفظ بالفاتورة من فضلك."};
 const PDEF = [
   { t: 'سياسة الاسترجاع والاستبدال', b: 'منتجاتنا مصنوعة يدويًا حسب الطلب، وبالتالي غير قابلة للاسترجاع بعد فتحها أو استلامها إلا في حال وجود عيب فيها.\nفي حال وجود عيب، يرجى التواصل معنا عبر واتساب خلال 24 ساعة من الاستلام مع صورة توضح العيب، وسنعالج الأمر بالاستبدال أو الإصلاح.\nلا يشمل ذلك اختلاف الظل البسيط في الألوان بسبب الإضاءة أو الشاشات.' },
   { t: 'الدفع والاستلام', b: 'الدفع نقدًا عند الاستلام فقط.\nالاستلام من أحد مواقعنا في مكة المكرمة، ونتفق معك عبر واتساب على الوقت والتفاصيل.\nقد نطلب عربونًا للطلبات الكبيرة أو طلبات الجملة، ويُحدد عند تأكيد الطلب.' },
@@ -537,7 +558,7 @@ const polHtml = (cls) => polList().map(x => `<${cls === 'card' ? 'div class="car
 function drawFooter() {
   const f = $('#fwide'); if (!f) return;
   const ft = (TX.footer_text || '').trim() || TXD.footer_text;
-  f.innerHTML = `<div class="fb"><img src="petali-logo.png" alt="" onerror="this.remove()"><div><b>${esc(ft)}</b></div><div class="sub" style="margin-top:6px">قطع كروشيه مصنوعة يدويًا بعناية. الدفع عند الاستلام والاستلام من مواقعنا في مكة المكرمة.</div></div>
+  f.innerHTML = `<div class="fb"><img src="petali-logo.png" alt="" onerror="this.remove()"><div><b>${esc(ft)}</b></div><div class="sub" style="margin-top:6px">${T('footer_sub')}</div></div>
   <div><h4>السياسات</h4>${polList().map((x, i) => `<a href="#policies" onclick="polGo(${i})">${esc(x.t || '')}</a>`).join('')}</div>
   <div><h4>روابط سريعة</h4><a href="#products">المنتجات</a><a href="#track">تتبّع طلبي</a><a href="#cart">السلة</a></div>
   <div class="fcopy">© بيتالي · جميع الحقوق محفوظة</div>`;
