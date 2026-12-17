@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>بيتالي | Petali</title>
+<meta name="description" content="بيتالي: ربطات شعر كروشيه بلمسة يدوية وألوان هادئة. اطلبي من الموقع واستلمي من أحد مواقعنا في مكة المكرمة.">
+<meta name="theme-color" content="#5C7F6A">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_SA"><meta property="og:site_name" content="بيتالي | Petali">
+<meta property="og:title" content="بيتالي | ربطات شعر كروشيه بلمسة يدوية">
+<meta property="og:description" content="قطع كروشيه مصنوعة يدويًا بعناية. الدفع عند الاستلام في مكة المكرمة.">
+<meta property="og:image" content="https://ramayan122.github.io/petali-shop/petali-shop/petali-logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="petali-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Cairo:wght@400;600;700&family=Almarai:wght@400;700&family=Readex+Pro:wght@400;500;600&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -183,6 +191,23 @@ nav a{font-weight:500}nav a.on{background:var(--pe)}
 .rvp{position:relative;display:inline-block;margin:6px 6px 0 0}.rvp img{width:64px;height:64px;object-fit:cover;border-radius:10px}.rvp button{position:absolute;top:-6px;inset-inline-end:-6px;width:20px;height:20px;border-radius:99px;border:0;background:#7a3b2e;color:#fff;cursor:pointer}.terms{display:flex;gap:8px;align-items:flex-start;margin:12px 0;font-size:.9rem}.terms input{margin-top:4px;width:auto}
 img{max-width:100%}body{overflow-x:hidden}
 .swb.soldv{opacity:.4;position:relative}.swb.soldv:after{content:"";position:absolute;inset:50% -2px auto -2px;height:2px;background:#5a4a42;transform:rotate(-45deg)}.chb.soldv{opacity:.55;text-decoration:line-through}
+</style>
+<style id="ux3">
+/* ===== تحسينات الجوال والفوتر (آخر طبقة) ===== */
+@media(max-width:560px){.pgrid{grid-template-columns:1fr 1fr;gap:10px}.pb{padding:10px}.pn{font-size:.92rem}.steps{grid-template-columns:1fr;gap:8px}.steps .card{display:flex;align-items:center;gap:12px;padding:10px 14px;margin:0}.steps .card b{display:inline;font-size:1.2rem}}
+@media(max-width:640px){header{row-gap:2px}nav{overflow-x:visible;justify-content:flex-start}nav a{padding:6px 14px}}
+.pay-note{display:flex;gap:8px;align-items:center;color:var(--tx2);font-size:.92rem;margin-top:12px;line-height:1.7}.pay-note .lucide{flex:none;color:var(--mv)}
+/* فوتر مدمج بعرض الصفحة بلون مختلف، بدل المربع العائم */
+body{padding-bottom:0}
+footer{background:var(--tx);color:#F3E9E1;text-align:start;padding:34px 16px calc(96px + env(safe-area-inset-bottom));margin-top:48px;border-radius:0}
+footer img{opacity:.95;filter:none}
+.fwide{max-width:1040px;margin:0 auto;background:none;border:0;border-radius:0;padding:0;color:inherit}
+.fwide h4{color:#fff;font-size:1rem}.fwide a{color:#F3E9E1;opacity:.8}.fwide a:hover{opacity:1}
+.fwide .fb img{height:46px;background:var(--card);border-radius:12px;padding:6px}
+.fwide .sub,footer .sub{color:#CDBFC6}
+.fcopy{border-top:1px solid rgba(255,255,255,.18)!important;color:#CDBFC6;opacity:1!important}
+#cnt{max-width:1040px;margin:0 auto 6px}#cnt .cn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#F3E9E1}#cnt .cn b{color:#fff}
+@media(max-width:700px){footer{padding-top:26px}}
 </style>
 </head>
 <body>
@@ -405,7 +430,7 @@ const R = {
     <div class="card scal"><label>الاسم <b class="rq">*</b></label><input id="f_n" maxlength="80" autocomplete="name" onblur="fv('n')"><div class="fe" id="e_n"></div>
     <label>رقم الجوال (واتساب) <b class="rq">*</b></label><input id="f_p" type="tel" inputmode="tel" dir="ltr" style="text-align:right" autocomplete="tel" onblur="fv('p')"><div class="hint">نحتاج رقمك لتأكيد الطلب عبر واتساب ولتتبع طلبك.</div><div class="fe" id="e_p"></div>
     <label>مكان الاستلام <b class="rq">*</b></label>${L.some(l => l.lat != null && l.lng != null) ? `<button type="button" class="btn soft near" onclick="findNear()">${ic('navigation')} حدّد الموقع الأقرب لي</button>` : ''}<div id="locs">${locCards()}</div>
-    <div class="dis" style="margin-top:12px">${ic('wallet')} الدفع نقدًا عند الاستلام فقط · الاستلام من أحد موقعينا في مكة المكرمة</div>
+    <div class="pay-note">${ic('wallet')}<span>الدفع نقدًا عند الاستلام فقط · الاستلام من أحد موقعينا في مكة المكرمة</span></div>
     <label>ملاحظات (اختياري)</label><textarea id="f_t" rows="2" maxlength="500"></textarea>
     ${polBox()}</div>
     <details class="card sum"><summary><span>ملخص الطلب (${c.lines.length} أصناف)</span><b>${money(c.total)}</b></summary>${c.lines.map(l => `<div class="tot"><span>${esc(l.p.name)} × ${l.q}<div class="sub">${optText(l.opts)}</div></span><span>${money(l.t)}</span></div>`).join('')}${c.fx ? `<div class="tot"><span>خصم الكود${CODE ? ' (' + esc(CODE.code) + ')' : ''}</span><span>− ${money(c.fx)}</span></div>` : ''}</details>
@@ -489,12 +514,17 @@ function doUndo() { if (undoFn) { undoFn(); undoFn = null; } $('#toast').classNa
 function rm(i) { const it = cart.splice(i, 1)[0]; saveCart(); route(true); toastU('تم حذف المنتج من السلة', () => { cart.splice(i, 0, it); saveCart(); route(true); }); }
 function clearCart() { const old = cart.slice(); cart = []; saveCart(); route(true); toastU('تم تفريغ السلة', () => { cart = old; saveCart(); route(true); }); }
 const MSG = { invalid_code: 'الكود غير صحيح.', code_expired: 'انتهت صلاحية الكود.', code_not_started: 'هذا الكود لم يبدأ بعد.', code_used_up: 'انتهى عدد مرات استخدام هذا الكود.', code_phone_used: 'استخدمتَ هذا الكود من قبل بنفس الرقم.', code_min_total: 'الطلب أقل من الحد الأدنى للكود.', invalid_name: 'اكتب اسمك من فضلك.', invalid_phone: 'رقم التواصل غير صحيح.', invalid_location: 'اختر مكان استلام متاحًا.', product_unavailable: 'أحد المنتجات لم يعد متاحًا، راجع السلة.', invalid_qty: 'الكمية غير صحيحة.', shop_closed: 'المتجر مغلق مؤقتًا، نعتذر عن الإزعاج.', insufficient_stock: 'الكمية المتاحة من أحد المنتجات لا تكفي، راجع السلة وعدّلها.' };
-const errMsg = e => { const k = Object.keys(MSG).find(k => (e.message || '').includes(k)); return k ? MSG[k] : 'تعذّر إتمام العملية، حاول مرة أخرى.'; };
+const errMsg = e => { const m = (e && e.message) || '', k = Object.keys(MSG).find(k => m.includes(k)); if (k) return MSG[k];
+  if (!navigator.onLine || /failed to fetch|networkerror|load failed/i.test(m)) return 'لا يوجد اتصال بالإنترنت. تأكد من الشبكة ثم أعد المحاولة، وسلتك محفوظة.';
+  if (/rate|too many|429/i.test(m + ' ' + ((e && e.status) || ''))) return 'محاولات كثيرة، انتظر دقيقة ثم أعد المحاولة.';
+  if (/could not find the function|PGRST202|schema cache/i.test(m + ' ' + ((e && e.code) || ''))) return 'الخدمة تُحدَّث الآن، أعد المحاولة بعد دقائق أو تواصل معنا عبر واتساب.';
+  return 'تعذّر إتمام العملية، حاول مرة أخرى. وإن تكرر الأمر تواصل معنا عبر واتساب.'; };
 function fv(k) { const el = $('#f_' + k), e = $('#e_' + k), v = el.value.trim(); let m = ''; if (k === 'n' && v.length < 2) m = 'اكتب اسمك من فضلك'; if (k === 'p' && v.replace(/\D/g, '').length < 8) m = 'رقم الجوال غير مكتمل'; e.textContent = m; el.classList.toggle('bad', !!m); return !m; }
 async function submit() {
   if (busy) return; if (shopClosed()) return $('#err').textContent = 'المتجر مغلق مؤقتًا، نعتذر عن الإزعاج.'; if (!polAt) return $('#err').textContent = 'يرجى قراءة السياسات والموافقة عليها قبل إرسال الطلب.'; if (!selLoc) return $('#err').textContent = errMsg({ message: 'invalid_location' }); const okN = fv('n'), okP = fv('p'); if (!okN || !okP) return (okN ? $('#f_p') : $('#f_n')).focus(); const n = $('#f_n').value.trim(), p = $('#f_p').value.trim();
+  if (!navigator.onLine) return $('#err').textContent = errMsg({ message: 'offline' });
   busy = true; $('#sendbtn').disabled = true; $('#err').textContent = '';
-  const { data, error } = await sb.rpc('create_order', { p_name: n, p_phone: p, p_location: selLoc, p_items: cart.map(c => ({ product_id: c.pid, qty: c.qty, options: c.opts })), p_notes: $('#f_t').value.trim() || null, p_is_wholesale: false, p_policy_ok: true, ...(CODE ? { p_code: CODE.code } : {}) });
+  const { data, error } = await Promise.resolve(sb.rpc('create_order', { p_name: n, p_phone: p, p_location: selLoc, p_items: cart.map(c => ({ product_id: c.pid, qty: c.qty, options: c.opts })), p_notes: $('#f_t').value.trim() || null, p_is_wholesale: false, p_policy_ok: true, ...(CODE ? { p_code: CODE.code } : {}) })).catch(e => ({ data: null, error: e }));
   busy = false; if (error) { $('#sendbtn').disabled = false; if (/code_|invalid_code/.test(error.message || '')) { const m = errMsg(error); CODE = null; saveCode(); return $('#err').textContent = m + ' أزلنا الكود، يمكنك إرسال الطلب بدونه.'; } return $('#err').textContent = errMsg(error); }
   CODE = null; saveCode(); last = data; fresh = true; cart = []; saveCart(); location.hash = '#invoice';
 }
